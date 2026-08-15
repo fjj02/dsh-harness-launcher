@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DeepSeek Harness</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --fg: #0f172a;
+        --muted: #64748b;
+        --border: #e2e8f0;
+        --card: #f1f5f9;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f172a;
+          --fg: #e2e8f0;
+          --muted: #94a3b8;
+          --border: #334155;
+          --card: #1e293b;
+        }
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { height: 100%; }
+      body {
+        display: flex;
+        flex-direction: column;
+        font: 13px/1.5 system-ui, "Segoe UI", "Microsoft YaHei", sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-bottom: 1px solid var(--border);
+        background: var(--card);
+        flex-shrink: 0;
+      }
+      .bar img { width: 18px; height: 18px; border-radius: 4px; }
+      .bar span.title { font-weight: 600; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .bar .dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+      .bar .dot.ok { background: #16a34a; }
+      .bar .dot.bad { background: #dc2626; }
+      .bar button {
+        font: inherit;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--fg);
+        border-radius: 6px;
+        padding: 2px 8px;
+        cursor: pointer;
+      }
+      .bar button:hover { background: rgba(128, 128, 128, 0.15); }
+      #offline {
+        padding: 16px;
+        text-align: center;
+        color: var(--muted);
+      }
+      #offline code {
+        font-family: Consolas, monospace;
+        background: rgba(128, 128, 128, 0.15);
+        border-radius: 4px;
+        padding: 1px 6px;
+      }
+      #frame { flex: 1; border: 0; background: #fff; }
+    </style>
+  </head>
+  <body>
+    <div class="bar">
+      <img src="icons/icon16.png" alt="DSH" />
+      <span class="title">DeepSeek Harness</span>
+      <span id="barStatus" class="dot" title="服务状态"></span>
+      <button id="reloadBtn" title="重新加载页面">⟳</button>
+      <button id="openTabBtn" title="在新标签页打开">⧉</button>
+    </div>
+    <div id="offline" hidden>
+      <p>未检测到 Harness 服务，请在终端运行：</p>
+      <p><code>dsh web</code></p>
+      <p style="margin-top: 8px">
+        <button id="copyCmdBtn">复制启动命令</button>
+      </p>
+    </div>
+    <iframe id="frame" src="about:blank" title="DeepSeek Harness"></iframe>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

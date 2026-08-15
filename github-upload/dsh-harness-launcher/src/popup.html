@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DeepSeek Harness 启动器</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --fg: #0f172a;
+        --muted: #64748b;
+        --card: #f1f5f9;
+        --border: #e2e8f0;
+        --ok: #16a34a;
+        --bad: #dc2626;
+        --accent: #2563eb;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f172a;
+          --fg: #e2e8f0;
+          --muted: #94a3b8;
+          --card: #1e293b;
+          --border: #334155;
+          --accent: #3b82f6;
+        }
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        width: 340px;
+        font: 13px/1.5 system-ui, "Segoe UI", "Microsoft YaHei", sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+        padding: 12px;
+      }
+      header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+      header img { width: 32px; height: 32px; border-radius: 8px; }
+      .title h1 { font-size: 14px; font-weight: 600; }
+      .status { font-size: 12px; font-weight: 600; }
+      .status.pending { color: var(--muted); }
+      .status.ok { color: var(--ok); }
+      .status.bad { color: var(--bad); }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+      }
+      .row { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+      .row:last-child { margin-bottom: 0; }
+      .label { color: var(--muted); flex-shrink: 0; }
+      code {
+        font-family: Consolas, monospace;
+        font-size: 12px;
+        background: rgba(128, 128, 128, 0.15);
+        border-radius: 4px;
+        padding: 1px 5px;
+        word-break: break-all;
+      }
+      .offline {
+        border: 1px solid var(--bad);
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        background: color-mix(in srgb, var(--bad) 8%, transparent);
+      }
+      .offline p { margin-bottom: 6px; }
+      .cmd { display: flex; align-items: center; gap: 8px; }
+      .cmd code { flex: 1; }
+      .hint { color: var(--muted); font-size: 11px; margin-top: 6px; }
+      .actions { display: flex; gap: 8px; margin-bottom: 10px; }
+      button {
+        font: inherit;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--fg);
+        border-radius: 8px;
+        padding: 6px 12px;
+        cursor: pointer;
+      }
+      button:hover { filter: brightness(1.08); }
+      button:disabled { opacity: 0.5; cursor: not-allowed; }
+      button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+        flex: 1;
+      }
+      details { margin-bottom: 8px; }
+      summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+      .settings-row { display: flex; gap: 8px; margin-top: 8px; }
+      input[type="url"] {
+        flex: 1;
+        font: inherit;
+        padding: 6px 8px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--card);
+        color: var(--fg);
+      }
+      footer { color: var(--muted); font-size: 11px; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon32.png" alt="DSH" />
+      <div class="title">
+        <h1>DeepSeek Harness</h1>
+        <span id="statusText" class="status pending">检测中…</span>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="row">
+        <span class="label">服务地址</span>
+        <code id="urlText">http://127.0.0.1:3080</code>
+      </div>
+      <div class="row">
+        <span class="label">检测结果</span>
+        <span id="detailText">—</span>
+      </div>
+    </div>
+
+    <div id="offlineBox" class="offline" hidden>
+      <p>未检测到 Harness 服务，请在终端启动：</p>
+      <div class="cmd">
+        <code>dsh web</code>
+        <button id="copyBtn">复制</button>
+      </div>
+      <p class="hint">也可使用 <code>dsh --profile web</code> 启动，然后点“刷新”。</p>
+    </div>
+
+    <div class="actions">
+      <button id="openBtn" class="primary">打开界面</button>
+      <button id="sideBtn" title="在浏览器侧边栏内嵌打开">侧边栏</button>
+      <button id="refreshBtn" title="重新检测服务状态">刷新</button>
+    </div>
+
+    <details id="settings">
+      <summary>设置 · 服务地址</summary>
+      <div class="settings-row">
+        <input id="urlInput" type="url" placeholder="http://127.0.0.1:3080" spellcheck="false" />
+        <button id="saveBtn">保存</button>
+      </div>
+      <p id="saveHint" class="hint"></p>
+    </details>
+
+    <footer>仅检测本地服务，不上传任何数据</footer>
+    <script src="popup.js"></script>
+  </body>
+</html>

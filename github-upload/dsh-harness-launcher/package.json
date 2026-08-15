@@ -1,0 +1,17 @@
+{
+  "name": "dsh-launcher-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DeepSeek Harness 启动器 —— Chrome/Edge 浏览器扩展：检测本地 Harness 服务并一键打开 Web 界面",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}
